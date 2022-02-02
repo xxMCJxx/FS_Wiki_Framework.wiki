@@ -4,17 +4,26 @@ The FreiStat software on the microcontroller communicates by using JSON-telegram
 #### Defined `"Telegram Identifier"` : 
 - "[[C|Telegram Exchange and Communication#Command telegrams]]" : Command Telegram
 - "[[A|Telegram Exchange and Communication#Acknowledge telegrams]]" : Acknowledge Telegram
+- "[[R|Telegram Exchange and Communication#Data telegrams]]" : Data Telegram
   
 ## Command telegrams
-Command telegrams are used to configurate the FreiStat software on the microcontroller by an external software. 
-
+Command telegrams are used to configurate the FreiStat software on the microcontroller by an external software.
+Depending on the chosen `"Command Type"` the telegram is interpreted differently by the microcontroller. 
+ 
 #### Defined `"Command Type"` : 
 - "[[ExT|Telegram Exchange and Communication#1 Experiment Type]]" : Experiment type
 - "[[ExP|Telegram Exchange and Communication#2 Experiment Parameters]]" : Experiment parameters
 - "[[ExC|Telegram Exchange and Communication#3 Control Commands]]" : Control Command
 - "[[ExS|Telegram Exchange and Communication#4 Enable or Disable Sequence Mode]]" : Experiment sequence
+  
+The sequence of transmitted telegrams follows a defined order. In a first step, the `experiment type` transmitted. This telegram is acknowledged by the microcontroller. The microcontroller expects then a telegram containing the matching `experiment parameters` for the chosen electrochemical method.
+This telegram is acknowledged again by the microcontroller. After this a last telegram with a `start command` is required. This is also acknowledged by the microcontroller, which then starts executing the experiment.
+  
+To stop the experiment a telegram containing a `stop command` must be send to the microcontroller. The controller acknowledges this telegram and sends back a control command containing a `stop command`.
 
 ### 1 Experiment Type
+  
+The first telegram which must to be send contains the `experiment type`. In the current version, the FreiStat supports 6 different electrochemical methods, which are listed below. Each of these methods use a unique set of `experiment parameters`, which is explained on their respective wiki page.
   
 #### Defined `"Experiment Type"` : 
 - "[[CA|Electrochemical methods#Chronoamperometry]]" : Chronoamperometry
@@ -24,19 +33,28 @@ Command telegrams are used to configurate the FreiStat software on the microcont
 - "[[DPV|Electrochemical methods#Differential Pulse Voltammetry]]" : Differential Pulse Voltammetry
 - "[[SWV|Electrochemical methods#Square Wave Voltammetry]]" : Square Wave Voltammetry
   
-  
 #### Structure:
+The base structure of the experiment type telegram is depicted below. 
 ```JSON
 {"Telegram Identifier": 1,"Command Type": "Experiment Type"}
 ```
   
+- `Telegram Identifier` is always `"C"` for telegrams containing the experiment type
+- `Command Type` is always `"ExT"`, which abbreviates ***Ex***periment ***T***ype
+- `Experiment Type` indicates the microcontroller which experiment should be executed
+  
 #### Example:
+The following JSON-telegram shows the example for [[cyclic voltammetry|Electrochemical methods#Cyclic Voltammetry]].
 ```JSON
 {"C":1,"ExT": "CV"}
 ```
 
 ### 2 Experiment Parameters
   
+After the telegram with the experiment type was send, the required experiment parameters for the choosen method must be transmitted. As explained above, each method requires different parameters, which are explained on the wiki page of the respective method.
+  
+Thereby not all experiment parameters need to be send. If parameters are omitted, the internally defined default values are used. Furthermore, the order of experiment parameters can be choosen arbitrarily.
+
 
 #### Structure:
 ```JSON
@@ -96,7 +114,7 @@ Command telegrams are used to configurate the FreiStat software on the microcont
   
 #### Structure:
 ```JSON
-{"Cycle": "Cycle number","M":{"D":"Datapoint","V":"Voltage value","C":"Current value","T":"Time stamp"}}
+{"R": "Cycle number","M":{"D":"Datapoint","V":"Voltage value","C":"Current value","T":"Time stamp"}}
 ```
   
 #### Example:
