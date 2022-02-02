@@ -1,7 +1,20 @@
+# Telegram Exchange
+The FreiStat software on the microcontroller communicates by using JSON-telegrams. The exchange of telegrams is thereby bidirectional and can be separated into the following types of telegrams: 
 
-### JSON-telegrams
-The FreiStat operates by transmitting JSON-telegrams bidirectional.
-The following telegrams are defined:
+## Command telegrams
+Command telegrams are used to configurate the FreiStat software on the microcontroller. 
+
+1. Experiment Type
+
+2. Experiment Parameters
+
+3. Operating Commands
+
+4. Enable/ Disable Sequence Mode
+
+## Acknowledge telegrams
+
+## Data telegrams
 
 1. Command telegrams:
     1. Sending the experiment type                      PL  -> MCU
