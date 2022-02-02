@@ -2,27 +2,27 @@
 The FreiStat software on the microcontroller communicates by using JSON-telegrams. The exchange of telegrams is thereby bidirectional and can be separated into the following types of telegrams: 
   
 #### Defined `"Telegram Identifier"` : 
-- C : Command Telegram
-- A : Acknowledge Telegram
+- "[[C|#Command telegrams" : Command Telegram]]
+- "A" : Acknowledge Telegram
   
 ## Command telegrams
 Command telegrams are used to configurate the FreiStat software on the microcontroller by an external software. 
 
 #### Defined `"Command Type"` : 
-- ExT : Experiment type
-- ExP : Experiment parameters
-- ExC : Control Command
-- ExS : Experiment sequence
+- "ExT" : Experiment type
+- "ExP" : Experiment parameters
+- "ExC" : Control Command
+- "ExS" : Experiment sequence
 
 ### 1. Experiment Type  
   
 #### Defined `"Experiment Type"` : 
-- [[CA|Electrochemical methods#Chronoamperometry]]
-- [[LSV|Electrochemical methods#Linear Sweep Voltammetry]]
-- [[CV|Electrochemical methods#Cyclic Voltammetry]]
-- [[NPV|Electrochemical methods#Normal Pulse Voltammetry]]
-- [[DPV|Electrochemical methods#Differential Pulse Voltammetry]]
-- [[SWV|Electrochemical methods#Square Wave Voltammetry]]
+- "[[CA|Electrochemical methods#Chronoamperometry]]" : Chronoamperometry
+- "[[LSV|Electrochemical methods#Linear Sweep Voltammetry]]" : Linear Sweep Voltammetry
+- "[[CV|Electrochemical methods#Cyclic Voltammetry]]" : Cyclic Voltammetry
+- "[[NPV|Electrochemical methods#Normal Pulse Voltammetry]]" : Normal Pulse Voltammetry
+- "[[DPV|Electrochemical methods#Differential Pulse Voltammetry]]" : Differential Pulse Voltammetry
+- "[[SWV|Electrochemical methods#Square Wave Voltammetry]]" : Square Wave Voltammetry
   
   
 #### Structure:
@@ -40,7 +40,7 @@ Command telegrams are used to configurate the FreiStat software on the microcont
 
 #### Structure:
 ```JSON
-{"Telegram Identifier": 1,"Command Type": "Experiment Type"}
+{"Telegram Identifier": 2,"Command Type": {"Parameter 1":"Value", "Parameter 2":"Value"}}
 ```
   
 #### Example:
@@ -50,9 +50,13 @@ Command telegrams are used to configurate the FreiStat software on the microcont
 
 ### 3. Operating Commands
   
+#### Defined `"Operating Commands"` : 
+- "Start" : Start experiment
+- "Stop" : Stop experiment
+  
 #### Structure:
 ```JSON
-{"Telegram Identifier": 1,"Command Type": "Experiment Type"}
+{"Telegram Identifier": 3,"Command Type": "Operating Commands"}
 ```
   
 #### Example:
