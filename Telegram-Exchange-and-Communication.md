@@ -12,7 +12,7 @@ Command telegrams are used to configurate the FreiStat software on the microcont
 - "[[ExT|Telegram Exchange and Communication#1 Experiment Type]]" : Experiment type
 - "[[ExP|Telegram Exchange and Communication#2 Experiment Parameters]]" : Experiment parameters
 - "[[ExC|Telegram Exchange and Communication#3 Control Commands]]" : Control Command
-- "[[ExS|Telegram Exchange and Communication###"4 Enable or Disable Sequence Mode"]]" : Experiment sequence
+- "[[ExS|Telegram Exchange and Communication#4 Enable or Disable Sequence Mode]]" : Experiment sequence
 
 ### 1 Experiment Type
   
@@ -66,9 +66,13 @@ Command telegrams are used to configurate the FreiStat software on the microcont
 
 ### 4 Enable or Disable Sequence Mode
   
+#### Defined `"Operating Commands"` : 
+- "SE" : Sequence mode enabled
+- "SD" : Sequence mode disabled
+
 #### Structure:
 ```JSON
-{"Telegram Identifier": 1,"Command Type": "Experiment Type"}
+{"Telegram Identifier": 1,"Command Type": "Operating Commands"}
 ```
   
 #### Example:
@@ -80,7 +84,7 @@ Command telegrams are used to configurate the FreiStat software on the microcont
   
 #### Structure:
 ```JSON
-{"Telegram Identifier": 1,"Command Type": "Experiment Type"}
+{"Telegram Identifier": 1}
 ```
   
 #### Example:
@@ -92,7 +96,7 @@ Command telegrams are used to configurate the FreiStat software on the microcont
   
 #### Structure:
 ```JSON
-{"Telegram Identifier": 1,"Command Type": "Experiment Type"}
+{"Cycle": "Cycle number","M":{"D":"Datapoint","V":"Voltage value","C":"Current value","T":"Time stamp"}}
 ```
   
 #### Example:
