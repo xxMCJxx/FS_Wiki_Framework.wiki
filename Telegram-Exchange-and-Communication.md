@@ -4,13 +4,32 @@ The FreiStat software on the microcontroller communicates by using JSON-telegram
 ## Command telegrams
 Command telegrams are used to configurate the FreiStat software on the microcontroller. 
 
-1. Experiment Type
+### 1. Experiment Type  
+  
+Defined Experiment Types: 
+- [[CA|Electrochemical methods#Chronoamperometry]]
+- [[LSV|Electrochemical methods#Linear Sweep Voltammetry]]
+- [[CV|Electrochemical methods#Cyclic Voltammetry]]
+- [[NPV|Electrochemical methods#Normal Pulse Voltammetry]]
+- [[DPV|Electrochemical methods#Differential Pulse Voltammetry]]
+- [[SWV|Electrochemical methods#Square Wave Voltammetry]]
+  
+  
+Structure:
+```JSON
+{"Telegram Index": 1,"Command Index": "Experiment Type"}
+```
+  
+Example:
+```JSON
+{"C":1,"ExT": "CV"}
+```
 
-2. Experiment Parameters
+### 2. Experiment Parameters
 
-3. Operating Commands
+### 3. Operating Commands
 
-4. Enable/ Disable Sequence Mode
+### 4. Enable/ Disable Sequence Mode
 
 ## Acknowledge telegrams
 
