@@ -1,17 +1,17 @@
 # [[Home|Home]]
 
-# Setup your FreiStat
-## [[Installation|Installation]]
-## [[Hardware|Hardware]]
+## Setup your FreiStat
+### 1. [[Installation|Installation]]
+### 2. [[Hardware|Hardware]]
 
-# [[Electrochemical Methods|Electrochemical Methods]]
-## [[Chornoamperometry (CA)|Chronoamperometry]]
-## [[Linear Sweep Voltammetry (LSV)|Linear Sweep Voltammetry]]
-## [[Cyclic Voltammetry (CV)|Cyclic Voltammetry]]
-## [[Normal Pulse Voltammetry (NPV)|Normal Pulse Voltammetry]]
-## [[Differential Pulse Voltammetry (DPV)| Differential Pulse Voltammetry
-## [[Square Wave Voltammetry (SWV)| Square Wave Voltammetry
+## [[Electrochemical Methods|Electrochemical Methods]]
+### - [[Chornoamperometry (CA)|Chronoamperometry]]
+### - [[Linear Sweep Voltammetry (LSV)|Linear Sweep Voltammetry]]
+### - [[Cyclic Voltammetry (CV)|Cyclic Voltammetry]]
+### - [[Normal Pulse Voltammetry (NPV)|Normal Pulse Voltammetry]]
+### - [[Differential Pulse Voltammetry (DPV)| Differential Pulse Voltammetry]]
+### - [[Square Wave Voltammetry (SWV)| Square Wave Voltammetry]]
 
-# Telegram exchange and communication
-## [[Communication|Communication]]
-## [[Telegram Exchange| Telegram Exchange]]
+## Telegram exchange and communication
+### - [[Communication|Communication]]
+### - [[Telegram Exchange| Telegram Exchange]]
