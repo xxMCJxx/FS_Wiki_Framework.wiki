@@ -57,11 +57,17 @@ Thereby not all experiment parameters need to be send. If parameters are omitted
 
 
 #### Structure:
+The base structure of the experiment parameter telegram is depicted below. 
 ```JSON
 {"Telegram Identifier": 2,"Command Type": {"Parameter 1":"Value", "Parameter 2":"Value"}}
 ```
   
+- `Telegram Identifier` is always `"C"` for telegrams containing the experiment parameters
+- `Command Type` is always `"ExP"`, which abbreviates ***Ex***periment ***P***arameters
+- `{...}` contains all the experiment parameters stored as indexed values
+  
 #### Example:
+The following JSON-telegram shows the example for [[cyclic voltammetry|Electrochemical methods#Cyclic Voltammetry]].
 ```JSON
 {"C":2,"ExP":{"pSP":500.4395,"pLP":-620.0,"pUP":1050.0,"pSZ":2.0,"pSR":200.0,"pC":1,"pLRS":11,"pFWP":1,"pMF":0,"pOS2":1,"pOS3":2}}
 ```
