@@ -9,12 +9,12 @@ The FreiStat software on the microcontroller communicates by using JSON-telegram
 Command telegrams are used to configurate the FreiStat software on the microcontroller by an external software. 
 
 #### Defined `"Command Type"` : 
-- "[[ExT|Telegram Exchange and Communication#1. Experiment Type]]" : Experiment type
-- "[[ExP|Telegram Exchange and Communication#2. Experiment Parameters]]" : Experiment parameters
-- "[[ExC|Telegram Exchange and Communication#Operating Commands]]" : Control Command
-- "[[ExS|Telegram Exchange and Communication###Enable/ Disable Sequence Mode]]" : Experiment sequence
+- "[[ExT|Telegram Exchange and Communication#1 Experiment Type]]" : Experiment type
+- "[[ExP|Telegram Exchange and Communication#2 Experiment Parameters]]" : Experiment parameters
+- "[[ExC|Telegram Exchange and Communication#3 Control Commands]]" : Control Command
+- "[[ExS|Telegram Exchange and Communication###"4 Enable/ Disable Sequence Mode"]]" : Experiment sequence
 
-### 1. Experiment Type  
+### 1 Experiment Type
   
 #### Defined `"Experiment Type"` : 
 - "[[CA|Electrochemical methods#Chronoamperometry]]" : Chronoamperometry
@@ -35,7 +35,7 @@ Command telegrams are used to configurate the FreiStat software on the microcont
 {"C":1,"ExT": "CV"}
 ```
 
-### 2. Experiment Parameters
+### 2 Experiment Parameters
   
 
 #### Structure:
@@ -48,7 +48,7 @@ Command telegrams are used to configurate the FreiStat software on the microcont
 {"C":2,"ExP":{"pSP":500.4395,"pLP":-620.0,"pUP":1050.0,"pSZ":2.0,"pSR":200.0,"pC":1,"pLRS":11,"pFWP":1,"pMF":0,"pOS2":1,"pOS3":2}}
 ```
 
-### Operating Commands
+### 3 Control Commands
   
 #### Defined `"Operating Commands"` : 
 - "Start" : Start experiment
@@ -64,7 +64,7 @@ Command telegrams are used to configurate the FreiStat software on the microcont
 {"C":3,"ExC": "Start"}
 ```
 
-### Enable/ Disable Sequence Mode
+### 4 Enable/ Disable Sequence Mode
   
 #### Structure:
 ```JSON
