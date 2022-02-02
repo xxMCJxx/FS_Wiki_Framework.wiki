@@ -27,12 +27,12 @@ To stop the experiment a telegram containing a `stop command` must be send to th
 The first telegram which must to be send contains the `experiment type`. In the current version, the FreiStat supports 6 different electrochemical methods, which are listed below. Each of these methods use a unique set of `experiment parameters`, which is explained on their respective wiki page.
   
 #### Defined `"Experiment Type"` : 
-- "[[CA|Electrochemical methods#Chronoamperometry]]" : Chronoamperometry
-- "[[LSV|Electrochemical methods#Linear Sweep Voltammetry]]" : Linear Sweep Voltammetry
-- "[[CV|Electrochemical methods#Cyclic Voltammetry]]" : Cyclic Voltammetry
-- "[[NPV|Electrochemical methods#Normal Pulse Voltammetry]]" : Normal Pulse Voltammetry
-- "[[DPV|Electrochemical methods#Differential Pulse Voltammetry]]" : Differential Pulse Voltammetry
-- "[[SWV|Electrochemical methods#Square Wave Voltammetry]]" : Square Wave Voltammetry
+- "[[CA|Chronoamperometry]]" : Chronoamperometry
+- "[[LSV|Linear Sweep Voltammetry]]" : Linear Sweep Voltammetry
+- "[[CV|Cyclic Voltammetry]]" : Cyclic Voltammetry
+- "[[NPV|Normal Pulse Voltammetry]]" : Normal Pulse Voltammetry
+- "[[DPV|Differential Pulse Voltammetry]]" : Differential Pulse Voltammetry
+- "[[SWV|Square Wave Voltammetry]]" : Square Wave Voltammetry
   
 #### Structure:
 The base structure of the experiment type telegram is depicted below. 
