@@ -2,7 +2,7 @@
 The FreiStat software on the microcontroller communicates by using JSON-telegrams. The exchange of telegrams is thereby bidirectional and can be separated into the following types of telegrams: 
   
 #### Defined `"Telegram Identifier"` : 
-- "[[C|#Command telegrams" : Command Telegram]]
+- "[[C|Telegram Exchange and Communication#Command telegrams ]]": Command Telegram
 - "A" : Acknowledge Telegram
   
 ## Command telegrams
