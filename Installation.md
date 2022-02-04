@@ -1,6 +1,6 @@
 This software package **(FreiStat-Framework)** consists out of two different components:
-- Microcontroller Software : Repository needs to be downloaded manually
-- Python Framework : Can be directly installed with all the requirements via the setup.py
+- [[Microcontroller Software|Installation#Microcontroller Software]] : Repository needs to be downloaded manually
+- [[Python Framework|Installation#Python Framework]] : Can be directly installed with all the requirements via the setup.py
   
 # Microcontroller Software
 When installing the software on the microcontroller, a define in a sub library needs to be adjusted. For this, execute the following steps:
