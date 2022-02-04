@@ -1,4 +1,26 @@
+Different hardware components can be used, depending on the chosen mode of operation. The selection provided below is thereby based on our default PCB layout.
 
+## FreiStat-USB
+The serial USB mode is the classical way of operation for laboratory or short distance setups.  
+#### Required Components:
+- Adafruit M0 microcontroller
+- AD5940 PCB
+
+## FreiStat-WiFi
+The WiFi mode allows for long distance setups, by using UDP connection to transmit the data to a specified IP and port.  
+#### Required Components:
+- Adafruit M0 WiFi microcontroller
+- AD5940 PCB
+- 
+
+
+## FreiStat-Standalone
+The Standalone mode uses an OLED-display in combination with the default values on the microcontroller to execute measurements, without requiring a computer. The data is directly stored as .csv-file on the SD-card.
+#### Required Components:
+- Adafruit M0 microcontroller
+- AD5940 PCB
+
+After these steps are done, the software can be flashed onto the microcontroller and the FreiStat is ready for operation.
 
 
 
