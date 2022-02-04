@@ -1,19 +1,25 @@
+This software package **(FreiStat-Framework)** consists out of two different components:
+- Microcontroller Software : Repository needs to be downloaded manually
+- Python Framework : Can be directly installed with all the requirements via the setup.py
 
-## Software
-### Microcontroller requirements
-* Download the [library files](https://github.com/analogdevicesinc/ad5940libusing) ("ad5940.c" and "ad5940.h")
+
+# Microcontroller Software
+When installing the software on the microcontroller, a define in a sub library needs to be adjusted. For this, execute the following steps:
+* Download the [library files](https://github.com/analogdevicesinc/ad5940lib) (`ad5940.c` and `ad5940.h`)
   with for example the external library installer of the Ardunio IDE.
-* Open FreiStat/src/ad5940_FreiStat/ad5940_library_extension
-* Go to the definition of the "ad5940.h"
-* Select the chip you are using by uncommenting the right line in the "ad5940.h"
-```
-/** 
+* Open `FreiStat/src/ad5940_FreiStat/ad5940_library_extension`
+* Navigate to the definition of the `ad5940.h`
+* Select the chip you are using by uncommenting the right line in the `ad5940.h`
+```C
+/**
  * Select the correct chip.
  * Recommend to define this in your compiler.
  * */
 //#define CHIPSEL_M355      /**< ADuCM355 */
 #define CHIPSEL_594X      /**< AD5940 or AD5941 */
 ```
+  
+After these steps are done, the software can be flashed onto the microcontroller and the FreiStat is ready for operation.
 
 ### Python library requirements
 * Requirements are installed automatically when installing the package via pip install
