@@ -1,7 +1,19 @@
-### Cyclic Voltammetry
-Cyclic voltammetry with current averaging. After each voltage step the data is
-send in a JSON frame (see section about JSON-telegrams) to the Python library 
-where it is stored and displayed.
+Cyclic Voltammetry applies a potential in form of a triangular form to an electrochemical cell and measures the resulting cell current. The method implemented by the framework implements cyclic voltammetry with current averaging. After each voltage step the data is sampled an either send as a JSON telegram to the python framework or stored directly on an SD-card, depending on the chosen operation mode (see [[Installation|Installation]]).
+
+### General Features
+- Curent averaging
+- Sweeping up or down
+- 537 μV : step size resolution
+- 2.875 ms : step time resolution
+
+### Implementing the method
+```Python
+from FreiStat.Methods.run_cyclic_voltammetry import Run_CV
+
+run_CV = Run_CV()
+
+strExportPath = run_CV.start()
+```
 Supports sweeping up or down, depending on the chosen values for the FirstVertex and SecondVertex: 
 - Sweeping down : FirstVertex < SecondVertex
 - Sweeping up : SecondVertex < FirstVertex
