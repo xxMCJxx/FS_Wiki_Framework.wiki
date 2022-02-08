@@ -60,11 +60,56 @@ run_CV = Run_CV(commnicationMode= FREISTAT_SERIAL,
 ...
 ```
 # FreiStat-WiFi
+The WiFi mode allows for wireless communication between the FreiStat and the Python framework. In this communication the framework operates as server, while the FreiStat is used as client. This is done to allow multiple FreiStats to connect to the framework on different ports.
+  
 ## Setting: Microcontroller
-
+In the microcontroller software the settings are done in the `constants.cpp` (src/data_storage/constants.cpp). Ensure that only the flag for WiFi mode is enabled.
+```C++
+/******************************************************************************
+ * General definitions : Modes of operation
+ *
+ *      Constant                Value                     Meaning
+ *****************************************************************************/
+#define FREISTAT_STANDALONE     true        // Flag indicating if the FreiStat is used in standalone mode
+//#define FREISTAT_STANDALONE     false
+//#define WiFiEnabled             true        // Flag indicating if WiFi communication is enabled
+#define WiFiEnabled             false
+```
+  
+Furthermore the following segment must be configured.
+```C++
+/******************************************************************************
+ * General definitions : WiFi config
+ *
+ *      Constant                Value                     Meaning
+ *****************************************************************************/
+#define WiFiSSID                "SSID"      // Name of the SSID which should be connected to
+#define WiFiPASSWORD            "PASSWORD"  // Password of the SSID
+#define WiFiIPOCTET_1           192         // 1 octet of the IP address
+#define WiFiIPOCTET_2           168         // 2 octet of the IP address
+#define WiFiIPOCTET_3           178         // 3 octet of the IP address
+#define WiFiIPOCTET_4           21          // 4 octet of the IP address
+#define WiFiLOCALPORT           20000       // Own port used for sending data
+#define WiFiSERVERPORT          20001       // Server port data is send to
+```
 ## Setting: Python Framework
 
 
 # FreiStat-Standalone
+**Note:** The standalone mode has still some missing features, which makes it more of an experimental mode.
+  
 ## Setting Microcontroller
+In the microcontroller software the settings are done in the `constants.cpp` (src/data_storage/constants.cpp). Ensure that only the flag for Standalone mode is enabled.
+```C++
+/******************************************************************************
+ * General definitions : Modes of operation
+ *
+ *      Constant                Value                     Meaning
+ *****************************************************************************/
+#define FREISTAT_STANDALONE     true        // Flag indicating if the FreiStat is used in standalone mode
+//#define FREISTAT_STANDALONE     false
+//#define WiFiEnabled             true        // Flag indicating if WiFi communication is enabled
+#define WiFiEnabled             false
+```
 
+After flashing the microcontroller, the display should light up and show the different electrochemical methods. Note that the experiments are conducted using the defined default values. These values can also be adjusted in the `constants.cpp`
