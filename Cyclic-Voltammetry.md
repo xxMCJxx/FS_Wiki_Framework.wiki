@@ -10,9 +10,17 @@ Cyclic Voltammetry applies a potential in form of a triangular form to an electr
 ```Python
 from FreiStat.Methods.run_cyclic_voltammetry import Run_CV
 
-run_CV = Run_CV()
+run_CV = Run_CV(logger= Logger
+                commnicationMode= CommunicationMode
+                wlanSetting= WlanSetting
+                mode= Mode
+                )
 
-strExportPath = run_CV.start()
+strExportPath = run_CV.start(
+                             
+                             
+                             
+                             )
 ```
 Supports sweeping up or down, depending on the chosen values for the FirstVertex and SecondVertex: 
 - Sweeping down : FirstVertex < SecondVertex
