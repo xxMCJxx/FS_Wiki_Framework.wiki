@@ -95,6 +95,9 @@ After defining the class parameters, the actual experiment parameters need to be
 - Sinc3_Oversampling : Oversampling rate for Sinc3
 - EnableOptimizer : Enable the optimzier which tunes the parameters
 - LowPerformanceMode : Disabling the plotting of the data
+
+**Return value:**
+- strExportPath : OS path as string
   
 **Supports sweeping up/ down:**
 - Sweeping down : FirstVertex < SecondVertex
