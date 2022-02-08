@@ -99,7 +99,7 @@ After defining the class parameters, the actual experiment parameters need to be
 **Return value:**
 - strExportPath : OS path as string
   
-**Supports sweeping up/ down:**
+**Support sweeping up/ down:**
 - Sweeping down : FirstVertex < SecondVertex
 - Sweeping up : SecondVertex < FirstVertex
   
