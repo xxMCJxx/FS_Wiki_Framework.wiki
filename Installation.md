@@ -4,11 +4,11 @@ This software package **(FreiStat-Framework)** consists out of two different com
   
 # Microcontroller Software
 When installing the software on the microcontroller, a define in a sub library needs to be adjusted. For this, execute the following steps:
-* Download the [library files](https://github.com/analogdevicesinc/ad5940lib) (`ad5940.c` and `ad5940.h`)
+- Download the [library files](https://github.com/analogdevicesinc/ad5940lib) (`ad5940.c` and `ad5940.h`)
   with for example the external library installer of the Ardunio IDE.
-* Open `FreiStat/src/ad5940_FreiStat/ad5940_library_extension`
-* Navigate to the definition of the `ad5940.h`
-* Select the chip you are using by uncommenting the respective line in the `ad5940.h`
+- Open `FreiStat/src/ad5940_FreiStat/ad5940_library_extension`
+- Navigate to the definition of the `ad5940.h`
+- Select the chip you are using by uncommenting the respective line in the `ad5940.h`
 ```C
 /**
  * Select the correct chip.
@@ -42,8 +42,18 @@ The Standalone mode uses an OLED-display in combination with the default values 
 After these steps are done, the software can be flashed onto the microcontroller and the FreiStat is ready for operation.
 
 # Python Framework
-* Requirements are installed automatically when installing the package via pip install
-* Requirements can be installed manually by executing:
+- Requirements are installed automatically when installing the package via pip install
+- Requirements can be installed manually by executing:
   "pip install requirements.txt"
 
-
+# Validation of the installation
+The installation of the Framework was validated on `Windows 10` using the following versions of the software components:
+- V1.0.0  - FreiStat-Framework 
+- V3.3.4  - Matplotlib
+- V1.20.1 - Numpy
+- V3.5    - Pyserial
+- V1.8.13 - Arduino IDE
+- V1.10.12- Adafruit GFX Library
+- V2.4.6  - Adafruit SSD1306 Library 
+- V1.2.4  - SD Library
+- V0.16.1 - WiFi101 Library
