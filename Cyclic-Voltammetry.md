@@ -1,27 +1,80 @@
 Cyclic Voltammetry applies a potential in form of a triangular form to an electrochemical cell and measures the resulting cell current. The method implemented by the framework implements cyclic voltammetry with current averaging. After each voltage step the data is sampled an either send as a JSON telegram to the python framework or stored directly on an SD-card, depending on the chosen operation mode (see [[Installation|Installation]]).
 
-### General Features
+# General Features
 - Curent averaging
 - Sweeping up or down
 - 537 μV : step size resolution
 - 2.875 ms : step time resolution
 
-### Implementing the method
+# Implementing the method
 ```Python
 from FreiStat.Methods.run_cyclic_voltammetry import Run_CV
 
-run_CV = Run_CV(logger= Logger
-                commnicationMode= CommunicationMode
-                wlanSetting= WlanSetting
+run_CV = Run_CV(logger= Logger,
+                commnicationMode= CommunicationMode,
+                wlanSetting= WlanSetting,
                 mode= Mode
                 )
 
-strExportPath = run_CV.start(
-                             
-                             
-                             
+strExportPath = run_CV.start(StartVoltage= 0.5,
+                             FirstVertex= 1.05,
+                             SecondVertex= -0.62,
+                             Stepsize= 0.002,
+                             Scanrate= 0.1,
+                             Cycle= 10,
+                             CurrentRange= 45e-6,
+                             FixedWEPotential= True,
+                             MainsFilter= True,
+                             Sinc2_Oversampling= 222,
+                             Sinc3_Oversampling= 2,
+                             EnableOptimizer= True,
+                             LowPerformanceMode= False
                              )
 ```
+
+## Run_CV
+Different settings can be defined, when calling the class for cyclic voltammetry.
+ 
+### Logger
+The logger allows to access the internal logging structure of the framework, to redirect the logging output to a custom location.
+The logger is thereby an object of the type `logging.logger`.
+  
+### CommunicationMode
+The communication mode allows the user to define if the FreiStat should be operated in [[FreiStat-USB|Installation#FreiStat-USB]] or [[FreiStat-WiFi|Installation#FreiStat-WiFi]] mode ([[FreiStat-Standalone|Installation#FreiStat-Standalone]] omitted, since it doesn't require the python framework).
+
+**Defined `"Keywords"` :**
+- FREISTAT_SERIAL : FreiStat-USB mode
+- FREISTAT_WLAN : FreiStat-WiFi mode
+  
+### WlanSetting
+(see [[Communication|Communication]])
+
+
+**Structure:**
+```Python
+wlanSetting = [FREISTAT_UDP_SERVER_IP, 
+               FREISTAT_UDP_SERVER_PORT,
+               FREISTAT_UDP_CLIENT_IP,
+               FREISTAT_UDP_CLIENT_PORT]
+```
+  
+- FREISTAT_UDP_SERVER_IP : IP of the device the Python Framework is running on
+- FREISTAT_UDP_SERVER_PORT : Port of the device the Python Framework is running on
+- FREISTAT_UDP_CLIENT_IP : IP of the FreiStat
+- FREISTAT_UDP_CLIENT_PORT : Port of the FreiStat
+
+
+**Example:**
+```Python
+wlanSetting = [FREISTAT_UDP_SERVER_IP, 
+               FREISTAT_UDP_SERVER_PORT,
+               FREISTAT_UDP_CLIENT_IP,
+               FREISTAT_UDP_CLIENT_PORT]
+```
+
+### Mode
+
+## Run_CV.start
 Supports sweeping up or down, depending on the chosen values for the FirstVertex and SecondVertex: 
 - Sweeping down : FirstVertex < SecondVertex
 - Sweeping up : SecondVertex < FirstVertex
