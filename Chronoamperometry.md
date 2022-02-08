@@ -1,4 +1,4 @@
-Chronoamperometry applies different potential steps for predefined amounts of time to an electrochemical cell and measures the resulting cell current. The method implemented by the framework implements chronoamperometry with current averaging over the defined sampling rate. With every sampling rate interval the data is sampled an either send as a JSON telegram to the python framework or stored directly on an SD-card, depending on the chosen operation mode (see [[Installation|Installation]]).
+Chronoamperometry applies different potential steps for predefined amounts of time to an electrochemical cell and measures the resulting cell current. The method implemented by the framework implements chronoamperometry with current averaging over the defined sampling rate. With every sampling rate interval, the data is sampled an either send as a JSON telegram to the python framework or stored directly on an SD-card, depending on the chosen operation mode (see [[Installation|Installation]]).
 
 # General Features
 - Current averaging
@@ -17,7 +17,7 @@ run_CA = Run_CA(logger= Logger,
                 mode= Mode
                 )
 
-strExportPath = run_CA.start(Potential_Steps= [-0.5, 0.0 , 1.0],
+strExportPath = run_CA.start(Potential_Steps= [-0.5, 0.0, 1.0],
                              Pulse_Lengths= [0.5, 2.0, 0.1],
                              Sampling_Rate = 0.003,
                              Cycle= 10,
@@ -82,26 +82,20 @@ After defining the class parameters, the actual experiment parameters need to be
 
 **Defined `"Parameters"` :**
 - Potential_Steps : List of potential steps in V (limited to 50 values)
-- Pulse_Lengths : List of pulse lenghts in s (need to match length of potential step list)
+- Pulse_Lengths : List of pulse lengths in s (need to match length of potential step list)
 - Sampling_Rate : Sampling rate in s
 - Cycle : Amount of cycles
 - CurrentRange : Current range at which the potentiostat should operate in A
 - FixedWEPotential : Use a fixed potential for the working electrode
-- MainsFilter : Actiavete the 50/ 60 Hz mains filter
+- MainsFilter : Activate the 50/ 60 Hz mains filter
 - Sinc2_Oversampling : Oversampling rate for Sinc2
 - Sinc3_Oversampling : Oversampling rate for Sinc3
-- EnableOptimizer : Enable the optimzier which tunes the parameters
+- EnableOptimizer : Enable the optimizer which tunes the parameters
 - LowPerformanceMode : Disabling the plotting of the data
 
 **Return value:**
 - strExportPath : OS path as string
   
-**Support sweeping up/ down:**
-- Sweeping down : StopVoltage < StartVoltage 
-- Sweeping up : StartVoltage < StopVoltage
-  
 **Limits of operation:**
 - Sampling rate > 3 ms
 - Amount of distinct steps = 50
-
-
