@@ -47,8 +47,7 @@ The communication mode allows the user to define if the FreiStat should be opera
 - FREISTAT_WLAN : FreiStat-WiFi mode
   
 ### WlanSetting
-(see [[Communication|Communication]])
-
+The Wlan or WiFi setting allows the user to define the connection parameters between the FreiStat and the Python framework (see [[Communication|Communication]]). As shown below, the data is defined as an array of strings and integers with 4 entries. If this variable is not defined (e.g., for the USB-mode), default values are used as placeholders.
 
 **Structure:**
 ```Python
@@ -66,25 +65,27 @@ wlanSetting = [FREISTAT_UDP_SERVER_IP,
 
 **Example:**
 ```Python
-wlanSetting = [FREISTAT_UDP_SERVER_IP, 
-               FREISTAT_UDP_SERVER_PORT,
-               FREISTAT_UDP_CLIENT_IP,
-               FREISTAT_UDP_CLIENT_PORT]
+wlanSetting = ["192.168.0.101", 
+               20000,
+               "192.168.0.201",
+               20001]
 ```
 
 ### Mode
+By defining the Mode variable, the user can use the Python framework either as a standalone software or as a backend (**Important!** See [[implementation example| Example Experiments]])
+
+**Defined `"Keywords"` :**
+- FREISTAT_STANDALONE: The Python Framework is used as a standalone software
+- FREISTAT_BACKEND: The Python Framework is used as a backend
 
 ## Run_CV.start
-Supports sweeping up or down, depending on the chosen values for the FirstVertex and SecondVertex: 
-- Sweeping down : FirstVertex < SecondVertex
-- Sweeping up : SecondVertex < FirstVertex
+After defining the class parameters, the actual experiment parameters need to be defined.
 
-
-Parameters:
-- StartVoltage : Starting potential in V at which the CV should start ramping up
+**Defined `"Parameters"` :**
+- StartVoltage : Starting potential in V at which the CV should start
 - FirstVertex : Potential of the first vertex in V
 - SecondVertex : Potential of the second vertex in V
-- Stepsize : Stepsize in V (min 537 uV)
+- Stepsize : Stepsize in V
 - Scanrate : Scanrate in V/s 
 - Cycle : Amount of cycles
 - CurrentRange : Current range at which the potentiostat should operate in A
@@ -94,7 +95,11 @@ Parameters:
 - Sinc3_Oversampling : Oversampling rate for Sinc3
 - EnableOptimizer : Enable the optimzier which tunes the parameters
 - LowPerformanceMode : Disabling the plotting of the data
-
-Limits of operation:
-
+  
+**Supports sweeping up/ down:**
+- Sweeping down : FirstVertex < SecondVertex
+- Sweeping up : SecondVertex < FirstVertex
+  
+**Limits of operation:**
 - Stepsize / Scanrate > 2.875 ms
+- Stepsize > 537 μV
